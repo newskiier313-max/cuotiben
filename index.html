@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>错题本</title>
 <meta name="description" content="贴截图或 PDF，用 ChatGPT 读题，自己写错因，按间隔重做。">
+<script>
+// 自己的脚本有一个没取到，页面就是残的：自动重新加载，最多两次，还不行就说明白
+addEventListener('error', (e) => {
+  const t = e.target; if (t.tagName !== 'SCRIPT' || !t.src.startsWith(location.origin)) return;
+  let n = 9; try { n = Number(sessionStorage.retry || 0); sessionStorage.retry = n + 1; } catch {}
+  if (n < 2) setTimeout(() => location.reload(), 1200);
+  else if (!document.getElementById('broken')) document.body.insertAdjacentHTML('afterbegin', '<p id="broken" class="note" role="alert">页面没有加载完整，过一会儿再刷新。存过的错题还在。</p>');
+}, true);
+</script>
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">

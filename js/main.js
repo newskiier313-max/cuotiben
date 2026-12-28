@@ -96,3 +96,5 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 app.route(); store.connect();
 // 请浏览器别在空间紧张时自动清掉错题
 navigator.storage?.persist?.().catch(() => {});
+// 走到这里说明脚本都齐了
+if (typeof exchange === 'function' && typeof review === 'object') try { sessionStorage.removeItem('retry'); } catch {}
