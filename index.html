@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>错题本</title>
+<meta name="description" content="贴截图或 PDF，用 ChatGPT 读题，自己写错因，按间隔重做。">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#today"><svg viewBox="0 0 24 24" class="pen cross" aria-hidden="true"><path d="M4.5 4.2C8.6 8 14.2 14.4 20 20.4"/><path d="M19.6 3.6C15.8 8.6 9.4 15 4 19.8"/></svg>错题本</a>
+  <nav aria-label="主导航">
+    <a href="#today">今天<small id="n-today"></small></a>
+    <a href="#add">录入</a>
+    <a href="#bank">错题库<small id="n-bank"></small></a>
+    <a href="#stats">分析</a>
+  </nav>
+  <button type="button" id="sync" disabled></button>
+</header>
+<main id="main"><div class="wrap narrow"><p class="mute">正在取你的错题…</p></div></main>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="app.refresh()"></script>
+<script src="js/core.js"></script>
+<script src="js/text.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/capture.js"></script>
+<script src="js/gpt.js"></script>
+<script src="js/views.js"></script>
+<script src="js/review.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
